@@ -8,6 +8,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Handler;
 import android.os.IBinder;
+import android.util.Log;
 import android.widget.Toast;
 
 import java.util.List;
@@ -26,9 +27,6 @@ public class ForegroundService extends Service {
     public void onCreate() {
         super.onCreate();
 
-        toast = new Toast(this);
-        toast.setDuration(Toast.LENGTH_SHORT);
-
         handler = new Handler();
 
         showMessage("Service created");
@@ -41,8 +39,10 @@ public class ForegroundService extends Service {
         handler.removeCallbacksAndMessages(null);
         handler = null;
 
-        toast.cancel();
-        toast = null;
+        if (toast != null) {
+            toast.cancel();
+            toast = null;
+        }
     }
 
     @Override
@@ -131,8 +131,13 @@ public class ForegroundService extends Service {
     }
 
     private void showMessage(String text) {
-        toast.setText(text);
+        if (toast == null)
+            toast = Toast.makeText(this, text, Toast.LENGTH_SHORT);
+        else
+            toast.setText(text);
+
         toast.show();
+        Log.i(ForegroundService.class.getSimpleName(), text); //If the user has turned off app notifications, the toast won't show, so doing this as a backup
     }
 
     @Override

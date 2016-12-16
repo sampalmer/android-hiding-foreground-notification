@@ -2,9 +2,13 @@ package samuelpalmer.foregroundservicewithoutnotificationicon;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 
 public class MainActivity extends Activity {
 
@@ -13,10 +17,14 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        TextView androidVersion = (TextView) findViewById(R.id.android_version);
+        androidVersion.setText("Android: " + Build.VERSION.RELEASE);
+
         Button normal = (Button)findViewById(R.id.normal);
         Button noid = (Button)findViewById(R.id.noid);
         Button noicon = (Button)findViewById(R.id.noicon);
         Button secondservice = (Button)findViewById(R.id.secondservice);
+        Button disableAppNotifications = (Button) findViewById(R.id.disableappnotifications);
 
         normal.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -43,6 +51,15 @@ public class MainActivity extends Activity {
             @Override
             public void onClick(View v) {
                 startAndCheck(ForegroundService.ACTION_SECOND_SERVICE);
+            }
+        });
+
+        disableAppNotifications.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Uri uri = Uri.fromParts("package", getPackageName(), null);
+                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(uri);
+                startActivity(intent);
             }
         });
     }

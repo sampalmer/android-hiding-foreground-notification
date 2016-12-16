@@ -47,4 +47,22 @@
         android:id="@+id/secondservice"
         android:layout_below="@+id/noicon"
         android:layout_centerHorizontal="true" />
+
+    <Button
+        android:text="Disable App Notifications"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:id="@+id/disableappnotifications"
+        android:layout_below="@+id/secondservice"
+        android:layout_centerHorizontal="true" />
+
+    <TextView
+        android:text="TextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+        android:id="@+id/android_version" />
 </RelativeLayout>
