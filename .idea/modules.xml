@@ -2,9 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/ForegroundServiceWithoutNotificationIcon.iml" filepath="$PROJECT_DIR$/ForegroundServiceWithoutNotificationIcon.iml" />
       <module fileurl="file://$PROJECT_DIR$/android-hiding-foreground-notification.iml" filepath="$PROJECT_DIR$/android-hiding-foreground-notification.iml" />
-      <module fileurl="file://$PROJECT_DIR$/app/app.iml" filepath="$PROJECT_DIR$/app/app.iml" />
       <module fileurl="file://$PROJECT_DIR$/app/app.iml" filepath="$PROJECT_DIR$/app/app.iml" />
     </modules>
   </component>
